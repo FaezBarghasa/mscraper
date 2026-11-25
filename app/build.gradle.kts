@@ -64,8 +64,12 @@ android {
     unitTests {
       isIncludeAndroidResources = true
       all {
-        it.systemProperty("jna.library.path", "${rootDir}/target/release:${rootDir}/target/debug")
-        it.systemProperty("uniffi.component.mm_dlp_core.libraryOverride", "${rootDir}/target/release/libmm_dlp_core.so")
+        it.maxHeapSize = "2048m"
+        it.systemProperty("jna.library.path", "${rootDir}/target/debug:${rootDir}/target/release")
+        val debugSo = file("${rootDir}/target/debug/libmm_dlp_core.so")
+        val releaseSo = file("${rootDir}/target/release/libmm_dlp_core.so")
+        val soPath = if (debugSo.exists()) debugSo.absolutePath else releaseSo.absolutePath
+        it.systemProperty("uniffi.component.mm_dlp_core.libraryOverride", soPath)
       }
     }
   }
