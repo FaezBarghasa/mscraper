@@ -209,7 +209,15 @@ fun SearchScreen(
                             textStyle = MaterialTheme.typography.bodyLarge,
                             modifier = Modifier.weight(1f)
                         )
-                        if (searchQuery.isNotEmpty()) {
+                        if (isLoading) {
+                            CircularProgressIndicator(
+                                modifier = Modifier
+                                    .padding(end = 4.dp)
+                                    .size(18.dp),
+                                color = accentColor,
+                                strokeWidth = 2.dp
+                            )
+                        } else if (searchQuery.isNotEmpty()) {
                             IconButton(
                                 onClick = { searchViewModel.updateSearchQuery("") },
                                 modifier = Modifier.size(28.dp)

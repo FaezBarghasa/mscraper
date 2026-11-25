@@ -543,7 +543,7 @@ fun SpeedDialItem(
                 imageVector = icon,
                 contentDescription = title,
                 tint = Color.White,
-                modifier = Modifier.size(24.dp)
+                modifier = Modifier.size(28.dp)
             )
         }
         Spacer(modifier = Modifier.width(10.dp))
@@ -560,6 +560,7 @@ fun SpeedDialItem(
                 text = subtitle,
                 style = MaterialTheme.typography.bodySmall,
                 color = TextSecondary,
+                fontWeight = FontWeight.Medium,
                 maxLines = 1,
                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
             )
