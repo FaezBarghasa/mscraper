@@ -87,14 +87,14 @@ fun CoreDeckScreen(navController: NavController, viewModel: MusicViewModel = vie
                     .background(DeepVoid)
             ) {
                 // Horizontal tabs selector
-                ScrollableTabRow(
+                SecondaryScrollableTabRow(
                     selectedTabIndex = tabs.indexOf(activeTab),
                     containerColor = DeepVoid,
                     contentColor = accentColor,
                     edgePadding = 16.dp,
-                    indicator = { tabPositions ->
+                    indicator = {
                         TabRowDefaults.SecondaryIndicator(
-                            modifier = Modifier.tabIndicatorOffset(tabPositions[tabs.indexOf(activeTab)]),
+                            modifier = Modifier.tabIndicatorOffset(tabs.indexOf(activeTab)),
                             color = accentColor
                         )
                     }
@@ -183,7 +183,7 @@ fun CoreDeckScreen(navController: NavController, viewModel: MusicViewModel = vie
                         Spacer(modifier = Modifier.height(20.dp))
                         
                         LinearProgressIndicator(
-                            progress = progressState.progress,
+                            progress = { progressState.progress },
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(8.dp)
@@ -464,7 +464,7 @@ fun DownloaderDeckTab(viewModel: MusicViewModel, accentColor: Color, secColor: C
 
                         // Progress slider
                         LinearProgressIndicator(
-                            progress = job.progress,
+                            progress = { job.progress },
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(4.dp)
@@ -523,7 +523,7 @@ fun ScannerDeckTab(viewModel: MusicViewModel, accentColor: Color, secColor: Colo
                     if (isScanning) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             LinearProgressIndicator(
-                                progress = scanProgress,
+                                progress = { scanProgress },
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .height(8.dp)
@@ -953,7 +953,7 @@ fun UtilitiesTab(viewModel: MusicViewModel, accentColor: Color, secColor: Color)
                     if (isSyncing) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             LinearProgressIndicator(
-                                progress = syncProgress,
+                                progress = { syncProgress },
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .height(8.dp)

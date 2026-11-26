@@ -35,3 +35,7 @@ name = "mm_dlp_core"
 
 [dev-dependencies]
 criterion = "0.8.2"
+
+[profile.dev]
+debug = 1
+
